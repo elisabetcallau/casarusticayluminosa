@@ -17,8 +17,10 @@
   } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'AW-18553424015');
-</script></head><body>
-<title>Casa Rústica y Luminosa</title>
+</script>
+<title>Casa Rústica y Luminosa · Casa rural y alojamiento en Deltebre, Delta del Ebro</title>
+<meta name="description" content="Casa rural y alojamiento en Deltebre, en pleno Delta del Ebro. Reserva directa en la web oficial, sin comisiones. Casa rústica y luminosa con patio, ideal para parejas y familias.">
+</head><body>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzJkNmE0ZiIvPgogIDx0ZXh0IHg9IjE2IiB5PSIyNCIgZm9udC1zaXplPSIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4y/PC90ZXh0Pgo8L3N2Zz4=" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap">
@@ -765,7 +767,7 @@ footer a:hover { color: #fff; }
 <div class="container">
   <section>
     <div class="section-label" data-i18n="lbl_accommodation">El alojamiento</div>
-    <h2 data-i18n="desc_title">Una casita con encanto en el Delta del Ebro</h2>
+    <h2 data-i18n="desc_title">Alojamiento rural con encanto en el Delta del Ebro</h2>
     <p data-i18n="desc_p1">Acogedora casa rústica con luz natural a pocos metros del río y del paseo fluvial. Ideal para relajarse y disfrutar del entorno natural del Delta del Ebro. Dispone de patio con barbacoa, mesa para comer al aire libre.</p>
     <p data-i18n="desc_p2">Interior sencillo y limpio decorado con estilo tradicional. Perfecta para parejas, familias o escapadas tranquilas. El alojamiento es totalmente independiente, con entrada privada — el patio es compartido pero bien delimitado para garantizar comodidad y privacidad.</p>
 
@@ -1204,7 +1206,7 @@ const T = {
   es: {
     superhost:"Superanfitrión", guests_max:"2 viajeros (+ 1 con suplemento)", bedroom:"dormitorio", bathroom:"baño",
     qf_beds:"Camas", qf_bath:"Baño", qf_guests:"Adultos", qf_river:"Río", qf_nearby:"Cerca",
-    lbl_accommodation:"El alojamiento", desc_title:"Una casita con encanto en el Delta del Ebro",
+    lbl_accommodation:"El alojamiento", desc_title:"Alojamiento rural con encanto en el Delta del Ebro",
     desc_p1:"Casa rústica y luminosa a pocos metros del río Ebro y del paseo fluvial. Un rincón tranquilo en pleno Delta, ideal para desconectar y disfrutar del entorno natural. Patio con barbacoa.",
     desc_p2:"Sencilla, limpia y acogedora. Perfecta para parejas o familias que quieren explorar el Delta a su ritmo. Entrada independiente y patio privado — todo el espacio para ti.",
     am_kitchen:"Cocina completa", am_ac:"Aire acondicionado", amg_bath:"Baño", amg_bedroom:"Dormitorio y lavandería", amg_kitchen:"Cocina", amg_living:"Salón y entretenimiento", amg_outdoor:"Exterior", amg_access:"Acceso y servicios",
@@ -1262,7 +1264,7 @@ const T = {
   ca: {
     superhost:"Superanfitriona", guests_max:"2 viatgers (+ 1 amb suplement)", bedroom:"dormitori", bathroom:"bany",
     qf_beds:"Llits", qf_bath:"Bany", qf_guests:"Adults", qf_river:"Riu", qf_nearby:"A prop",
-    lbl_accommodation:"L'allotjament", desc_title:"Una caseta amb encant al Delta de l'Ebre",
+    lbl_accommodation:"L'allotjament", desc_title:"Allotjament rural amb encant al Delta de l'Ebre",
     desc_p1:"Casa rústica i lluminosa a pocs metres del riu Ebre i del passeig fluvial. Un racó tranquil en ple Delta, ideal per desconnectar i gaudir de l'entorn natural. Pati amb barbacoa.",
     desc_p2:"Senzilla, neta i acollidora. Perfecta per a parelles o famílies que volen explorar el Delta al seu ritme. Entrada independent i pati privat — tot l'espai per a tu.",
     am_kitchen:"Cuina completa", am_ac:"Aire condicionat", amg_bath:"Bany", amg_bedroom:"Dormitori i bugaderia", amg_kitchen:"Cuina", amg_living:"Sala d'estar i entreteniment", amg_outdoor:"Exterior", amg_access:"Accés i serveis",
@@ -1712,9 +1714,9 @@ function setLang(lang) {
     const prevBtn = document.getElementById('calPrev');
     const nextBtn = document.getElementById('calNext');
     if (prevBtn) prevBtn.disabled = pageOffset === 0;
-    if (nextBtn) nextBtn.disabled = pageOffset >= 8;
-
-    const maxMonths = 11; // oct 2026 → ago 2027 (11 mesos)
+    // Últim mes visible: setembre 2027 (fix, no depèn del mes actual)
+    const maxMonths = (2027 - today.getFullYear()) * 12 + (8 - today.getMonth()) + 1;
+    if (nextBtn) nextBtn.disabled = pageOffset + 4 >= maxMonths;
     for (let mi = 0; mi < 4; mi++) {
       if (pageOffset + mi >= maxMonths) break;
       const d = new Date(today.getFullYear(), today.getMonth() + pageOffset + mi, 1);
@@ -1941,6 +1943,16 @@ const psNights = document.getElementById('psNights');
 const psNightsTotal = document.getElementById('psNightsTotal');
 const psTotal = document.getElementById('psTotal');
 const psWarn = document.getElementById('psWarn');
+const MAX_NIGHTS = 31;
+const MAX_NIGHTS_MSG = {
+  es: '⚠️ La estancia máxima es de 31 noches.',
+  ca: '⚠️ L\'estada màxima és de 31 nits.',
+  en: '⚠️ The maximum stay is 31 nights.',
+  fr: '⚠️ Le séjour maximum est de 31 nuits.',
+  de: '⚠️ Die maximale Aufenthaltsdauer beträgt 31 Nächte.',
+  it: '⚠️ Il soggiorno massimo è di 31 notti.'
+};
+function maxNightsMsg() { return MAX_NIGHTS_MSG[(typeof currentLang !== 'undefined' && MAX_NIGHTS_MSG[currentLang]) ? currentLang : 'es']; }
 
 // Set min date to today (local date, not UTC)
 const today = new Date();
@@ -2012,7 +2024,11 @@ function updatePrice() {
   const grandTotal = Math.round((total + extraAdultFee + childrenFee + petsFee) * 100) / 100;
   psTotal.textContent = grandTotal + '€';
 
-  if (nights < minN) {
+  if (nights > MAX_NIGHTS) {
+    psWarn.innerHTML = maxNightsMsg();
+    psWarn.classList.add('visible');
+    document.getElementById('btnBook').disabled = true;
+  } else if (nights < minN) {
     psWarn.innerHTML = (t.warn_min || '⚠️ Minimum {n} nights.').replace('{n}', minN);
     psWarn.classList.add('visible');
     document.getElementById('btnBook').disabled = true;
@@ -2189,6 +2205,7 @@ document.getElementById('bookingForm').addEventListener('submit', async function
     minReq = 2; minLabel = 'viernes/sábado';
   }
   if (window._sheet) { minReq = sheetMinStay(ci, co); minLabel = stayLabel(ci, co); }
+  if (nights > MAX_NIGHTS) { alert(maxNightsMsg()); btn.disabled = false; return; }
   if (nights < minReq) {
     const msg = (T[currentLang].warn_min || '⚠️ Para estas fechas el mínimo es {n} noches ({period}).').replace('{n}', minReq).replace('{period}', minLabel);
     alert(msg);
