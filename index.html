@@ -810,10 +810,15 @@ footer a:hover { color: #fff; }
 
 
 <!-- AVAILABILITY -->
-<div class="avail-section">
+<div class="avail-section" id="disponibilitat">
   <div class="container">
     <div class="section-label" data-i18n="lbl_availability">Disponibilidad</div>
     <h2 data-i18n="avail_title">Comprueba fechas disponibles</h2>
+    <div class="price-strip" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#2f4a36;color:#f7f1e6;border-radius:12px;padding:12px 16px;margin:0 0 18px">
+      <div style="line-height:1.35;min-width:0"><div data-i18n="price_strip_1" style="font-weight:600;font-size:17px">Desde 68 € la noche</div><div data-i18n="price_strip_2" style="font-size:13px;opacity:.85">IVA y tasa turística incluidos · sin comisiones</div></div>
+      <a href="#bookingForm" data-i18n="price_strip_btn" style="background:#c9774c;color:#fff;text-decoration:none;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap">Reservar</a>
+    </div>
+    <div data-i18n="price_strip_3" style="font-size:11px;color:var(--text-secondary,#6b6556);margin:-10px 0 18px;padding-left:4px">*Según fechas y temporada. Puede variar según las fechas elegidas.</div>
     <div class="avail-calendar">
       <div class="avail-loading" id="availLoading">Cargando disponibilidad…</div>
       <div id="calGrid"></div>
@@ -937,6 +942,7 @@ footer a:hover { color: #fff; }
         </div>
 
         <div class="price-summary" id="priceSummary">
+          <div class="ps-row ps-dates"><span id="psDatesLbl">Fechas</span><span id="psDates" style="font-weight:500;text-align:right">—</span></div>
           <div class="ps-row"><span data-i18n="ps_night">Precio por noche</span><span id="psNightPrice">—</span></div>
           <div class="ps-row"><span id="psNights" data-i18n="ps_nights">Noches</span><span id="psNightsTotal">—</span></div>
           <div class="ps-row" id="psExtraAdultRow" style="display:none"><span data-i18n="ps_extra_adult">3er adulto</span><span id="psExtraAdult">—</span></div>
@@ -1246,7 +1252,7 @@ const T = {
     lbl_reviews:"Valoraciones", reviews_title:"Nuestros huéspedes dicen", reviews_count:"49 valoraciones",
     rev_clean:"Limpieza", rev_acc:"Veracidad", rev_check:"Check-in", rev_comm:"Comunicación", rev_loc:"Ubicación", rev_val:"Calidad-precio",
     reviews_link_text:"¿Quieres leer las opiniones completas?", reviews_link:"Ver en Airbnb →",
-    lbl_availability:"Disponibilidad", avail_title:"Comprueba fechas disponibles", avail_free:"Libre", avail_busy:"Ocupado", lbl_booking:"Reserva directa", book_title:"Solicita tu reserva",
+    lbl_availability:"Disponibilidad", price_strip_1:"Desde 68 €* la noche", price_strip_2:"IVA 10 % y tasa turística incluidos", price_strip_3:"*Según fechas y temporada. Puede variar según las fechas elegidas.", price_strip_btn:"Reservar", avail_title:"Comprueba fechas disponibles", avail_free:"Libre", avail_busy:"Ocupado", lbl_booking:"Reserva directa", book_title:"Solicita tu reserva",
     book_intro:"Selecciona tus fechas y opciones para ver el precio. Reserva directa sin comisiones — el pago va directamente a nosotros.",
     f_checkin:"Entrada", f_checkout:"Salida", f_guests:"Adultos", f_name:"Nombre completo",
     f_arrival:"Hora de llegada estimada", arr_sel:"— Selecciona —",
@@ -1304,7 +1310,7 @@ const T = {
     lbl_reviews:"Valoracions", reviews_title:"Els nostres hostes diuen", reviews_count:"49 valoracions",
     rev_clean:"Neteja", rev_acc:"Veracitat", rev_check:"Check-in", rev_comm:"Comunicació", rev_loc:"Ubicació", rev_val:"Qualitat-preu",
     reviews_link_text:"Vols llegir les opinions completes?", reviews_link:"Veure a Airbnb →",
-    lbl_availability:"Disponibilitat", avail_title:"Comprova dates disponibles", avail_free:"Lliure", avail_busy:"Ocupat", lbl_booking:"Reserva directa", book_title:"Sol·licita la teva reserva",
+    lbl_availability:"Disponibilitat", price_strip_1:"Des de 68 €* la nit", price_strip_2:"IVA 10 % i taxa turística inclosos", price_strip_3:"*Segons dates i temporada. Pot variar segons les dates triades.", price_strip_btn:"Reservar", avail_title:"Comprova dates disponibles", avail_free:"Lliure", avail_busy:"Ocupat", lbl_booking:"Reserva directa", book_title:"Sol·licita la teva reserva",
     book_intro:"Selecciona les teves dates i opcions per veure el preu. Reserva directa sense comissions — el pagament va directament a nosaltres.",
     f_checkin:"Entrada", f_checkout:"Sortida", f_guests:"Adults", f_name:"Nom complet",
     f_arrival:"Hora d'arribada estimada", arr_sel:"— Selecciona —",
@@ -1362,7 +1368,7 @@ const T = {
     lbl_reviews:"Reviews", reviews_title:"What our guests say", reviews_count:"49 reviews",
     rev_clean:"Cleanliness", rev_acc:"Accuracy", rev_check:"Check-in", rev_comm:"Communication", rev_loc:"Location", rev_val:"Value",
     reviews_link_text:"Want to read all reviews?", reviews_link:"View on Airbnb →",
-    lbl_availability:"Availability", avail_title:"Check available dates", avail_free:"Available", avail_busy:"Booked", lbl_booking:"Direct booking", book_title:"Request your stay",
+    lbl_availability:"Availability", price_strip_1:"From €68* a night", price_strip_2:"10% VAT and tourist tax included", price_strip_3:"*Depends on dates and season. May vary according to the dates chosen.", price_strip_btn:"Book now", avail_title:"Check available dates", avail_free:"Available", avail_busy:"Booked", lbl_booking:"Direct booking", book_title:"Request your stay",
     book_intro:"Select your dates and options to see the price. Book directly with no platform fees — payment goes straight to us.",
     f_checkin:"Check-in", f_checkout:"Check-out", f_guests:"Adults", f_name:"Full name",
     f_arrival:"Estimated arrival time", arr_sel:"— Select —",
@@ -1420,7 +1426,7 @@ const T = {
     lbl_reviews:"Avis", reviews_title:"Nos voyageurs témoignent", reviews_count:"49 avis",
     rev_clean:"Propreté", rev_acc:"Exactitude", rev_check:"Arrivée", rev_comm:"Communication", rev_loc:"Emplacement", rev_val:"Rapport qualité-prix",
     reviews_link_text:"Vous voulez lire tous les avis ?", reviews_link:"Voir sur Airbnb →",
-    lbl_availability:"Disponibilité", avail_title:"Vérifier les dates disponibles", avail_free:"Disponible", avail_busy:"Occupé", lbl_booking:"Réservation directe", book_title:"Demandez votre séjour",
+    lbl_availability:"Disponibilité", price_strip_1:"À partir de 68 €* la nuit", price_strip_2:"TVA 10 % et taxe de séjour incluses", price_strip_3:"*Selon les dates et la saison. Peut varier selon les dates choisies.", price_strip_btn:"Réserver", avail_title:"Vérifier les dates disponibles", avail_free:"Disponible", avail_busy:"Occupé", lbl_booking:"Réservation directe", book_title:"Demandez votre séjour",
     book_intro:"Sélectionnez vos dates et options pour voir le prix. Réservation directe sans commission — le paiement nous revient directement.",
     f_checkin:"Arrivée", f_checkout:"Départ", f_guests:"Adultes", f_name:"Nom complet",
     f_arrival:"Heure d'arrivée estimée", arr_sel:"— Sélectionner —",
@@ -1478,7 +1484,7 @@ const T = {
     lbl_reviews:"Bewertungen", reviews_title:"Was unsere Gäste sagen", reviews_count:"49 Bewertungen",
     rev_clean:"Sauberkeit", rev_acc:"Richtigkeit", rev_check:"Check-in", rev_comm:"Kommunikation", rev_loc:"Lage", rev_val:"Preis-Leistung",
     reviews_link_text:"Alle Bewertungen lesen?", reviews_link:"Auf Airbnb ansehen →",
-    lbl_availability:"Verfügbarkeit", avail_title:"Verfügbare Daten prüfen", avail_free:"Frei", avail_busy:"Belegt", lbl_booking:"Direktbuchung", book_title:"Buchungsanfrage senden",
+    lbl_availability:"Verfügbarkeit", price_strip_1:"Ab 68 €* pro Nacht", price_strip_2:"10 % MwSt. und Kurtaxe inklusive", price_strip_3:"*Je nach Datum und Saison. Kann je nach gewählten Daten variieren.", price_strip_btn:"Buchen", avail_title:"Verfügbare Daten prüfen", avail_free:"Frei", avail_busy:"Belegt", lbl_booking:"Direktbuchung", book_title:"Buchungsanfrage senden",
     book_intro:"Wählen Sie Ihre Daten und Optionen, um den Preis zu sehen. Direktbuchung ohne Plattformgebühren — die Zahlung geht direkt an uns.",
     f_checkin:"Anreise", f_checkout:"Abreise", f_guests:"Erwachsene", f_name:"Vollständiger Name",
     f_arrival:"Geschätzte Ankunftszeit", arr_sel:"— Auswählen —",
@@ -1536,7 +1542,7 @@ const T = {
     lbl_reviews:"Recensioni", reviews_title:"Cosa dicono i nostri ospiti", reviews_count:"49 recensioni",
     rev_clean:"Pulizia", rev_acc:"Accuratezza", rev_check:"Check-in", rev_comm:"Comunicazione", rev_loc:"Posizione", rev_val:"Rapporto qualità-prezzo",
     reviews_link_text:"Vuoi leggere tutte le recensioni?", reviews_link:"Vedi su Airbnb →",
-    lbl_availability:"Disponibilità", avail_title:"Controlla le date disponibili", avail_free:"Libero", avail_busy:"Occupato", lbl_booking:"Prenotazione diretta", book_title:"Richiedi il tuo soggiorno",
+    lbl_availability:"Disponibilità", price_strip_1:"Da 68 €* a notte", price_strip_2:"IVA 10 % e tassa di soggiorno incluse", price_strip_3:"*Secondo date e stagione. Può variare in base alle date scelte.", price_strip_btn:"Prenota", avail_title:"Controlla le date disponibili", avail_free:"Libero", avail_busy:"Occupato", lbl_booking:"Prenotazione diretta", book_title:"Richiedi il tuo soggiorno",
     book_intro:"Seleziona le tue date e opzioni per vedere il prezzo. Prenotazione diretta senza commissioni — il pagamento va direttamente a noi.",
     f_checkin:"Arrivo", f_checkout:"Partenza", f_guests:"Adulti", f_name:"Nome completo",
     f_arrival:"Orario di arrivo stimato", arr_sel:"— Seleziona —",
@@ -1656,6 +1662,7 @@ function setLang(lang) {
   }
   // Re-run price update to refresh night/nights label and warn
   updatePrice();
+  try { if (typeof updatePrice === 'function') updatePrice(); } catch(e) {}
 }
 
 
@@ -2006,6 +2013,13 @@ function updatePrice() {
   const t = T[currentLang];
   psNightPrice.textContent = pricePerNight + '€';
   psNights.textContent = nights + ' ' + (nights === 1 ? t.night : t.nights);
+  try {
+    const _loc = {es:'es-ES',ca:'ca-ES',en:'en-GB',fr:'fr-FR',de:'de-DE',it:'it-IT'}[currentLang] || 'es-ES';
+    const _lbl = {es:'Fechas',ca:'Dates',en:'Dates',fr:'Dates',de:'Reisedaten',it:'Date'}[currentLang] || 'Fechas';
+    const _f = d => new Date(d + 'T12:00:00').toLocaleDateString(_loc, {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    document.getElementById('psDatesLbl').textContent = _lbl;
+    document.getElementById('psDates').textContent = _f(ci) + ' → ' + _f(co);
+  } catch(e) {}
   psNightsTotal.textContent = total + '€';
 
   // Extra adult (3rd guest = +20€/night)
