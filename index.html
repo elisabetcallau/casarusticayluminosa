@@ -3,6 +3,10 @@
 .hero-loc{display:inline-flex;align-items:center;gap:6px}
 .travel-times{font-size:.8rem;color:var(--fg2);margin:.5rem 0 0;opacity:.85}
 @media (max-width:600px){.quick-facts{display:grid!important;grid-template-columns:1.55fr 1fr 1fr 1fr!important}.quick-facts .qf-item{padding:12px 4px!important;min-width:0}.qf-icon{width:42px;height:42px}.qf-icon svg{width:24px;height:24px}.qf-lbl{font-size:9px!important;letter-spacing:.02em!important;white-space:nowrap}}
+@media (max-width:700px){input[type="date"]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none;min-height:3rem;text-align:left}input[type="date"]::-webkit-date-and-time-value{text-align:left}}
+@media (max-width:700px){section p,.act-desc,.rules-table td,.direct-reasons li,.review-text,.amenity span{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:700px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]) footer{background:#14110e;color:rgba(255,255,255,.7)}:root:not([data-theme="light"]) footer a{color:#e7b48f}:root:not([data-theme="light"]) footer img{border-radius:12px}:root:not([data-theme="light"]) .footer-reg{opacity:.7}}
+@media (max-width:700px){:root[data-theme="dark"] footer{background:#14110e;color:rgba(255,255,255,.7)}:root[data-theme="dark"] footer a{color:#e7b48f}:root[data-theme="dark"] footer img{border-radius:12px}}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18553424015"></script>
 <script>
@@ -1694,10 +1698,11 @@ function setLang(lang) {
   }
 
   window._calPageOffset = 0;
+  window._calPer = () => (window.matchMedia('(max-width: 600px)').matches ? 2 : 4);
   window._calBusyDatesRef = new Set();
 
   window.calPage = function(dir) {
-    const newOffset = window._calPageOffset + dir * 4;
+    const newOffset = window._calPageOffset + dir * window._calPer();
     if (newOffset < 0) return;
     if (newOffset > 8) return; // max 3 pàgines: 0–3, 4–7, 8–11
     window._calPageOffset = newOffset;
@@ -1733,8 +1738,9 @@ function setLang(lang) {
     if (prevBtn) prevBtn.disabled = pageOffset === 0;
     // Últim mes visible: setembre 2027 (fix, no depèn del mes actual)
     const maxMonths = (2027 - today.getFullYear()) * 12 + (8 - today.getMonth()) + 1;
-    if (nextBtn) nextBtn.disabled = pageOffset + 4 >= maxMonths;
-    for (let mi = 0; mi < 4; mi++) {
+    const per = window._calPer();
+    if (nextBtn) nextBtn.disabled = pageOffset + per >= maxMonths;
+    for (let mi = 0; mi < per; mi++) {
       if (pageOffset + mi >= maxMonths) break;
       const d = new Date(today.getFullYear(), today.getMonth() + pageOffset + mi, 1);
       const year = d.getFullYear(), month = d.getMonth();
