@@ -1,5 +1,26 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
+
+// Cupó de client que repeteix (10 %): NO vàlid si alguna nit cau al juliol,
+// a l'agost o a Setmana Santa. [inici, fi) en format AAAA-MM-DD, fi exclosa.
+const SETMANA_SANTA = [
+  ['2027-03-19', '2027-03-29'],
+  ['2028-04-07', '2028-04-17'],
+  ['2029-03-23', '2029-04-02'],
+];
+function couponAllowed(checkIn, checkOut) {
+  const start = new Date(checkIn + 'T12:00:00Z');
+  const end = new Date(checkOut + 'T12:00:00Z');
+  if (isNaN(start) || isNaN(end) || end <= start) return false;
+  for (let d = new Date(start); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
+    const m = d.getUTCMonth() + 1;
+    if (m === 7 || m === 8) return false;
+    const iso = d.toISOString().slice(0, 10);
+    if (SETMANA_SANTA.some(([a, b]) => iso >= a && iso < b)) return false;
+  }
+  return true;
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -56,6 +77,7 @@ exports.handler = async (event) => {
       payment_method_types: ['card'],
       line_items: lineItems,
       mode: 'payment',
+      allow_promotion_codes: couponAllowed(checkIn, checkOut),
       success_url: `${event.headers.origin || 'https://casarusticayluminosa.netlify.app'}/success.html?session_id={CHECKOUT_SESSION_ID}&value=${(totalCents / 100).toFixed(2)}`,
       cancel_url: `${event.headers.origin || 'https://casarusticayluminosa.netlify.app'}/#reserva`,
       payment_intent_data: {
