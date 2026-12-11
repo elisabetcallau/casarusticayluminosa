@@ -973,6 +973,7 @@ body.ck-open .float-book-btn,body.ck-open .float-wa-btn{display:none!important}
           <div class="ps-row" id="psPetsRow" style="display:none"><span data-i18n="ps_pets">Mascotas</span><span id="psPets">—</span></div>
           <div class="ps-total"><span data-i18n="ps_total">Total</span><span id="psTotal">—</span></div>
           <div class="ps-warn" id="psWarn"></div>
+          <div id="psCoupon" style="font-size:12px;color:var(--fg2);margin-top:8px;text-align:center"></div>
         </div>
 
         <button type="submit" class="btn-book" id="btnBook" data-i18n="btn_send">Pagar con Stripe</button>
@@ -1273,7 +1274,7 @@ document.addEventListener('keydown', function(e) {
 // ── TRANSLATIONS ──────────────────────────────────────────────
 const T = {
   es: {
-    superhost:"Superanfitrión", cal_prev:"Anterior", cal_next:"Siguiente", footer_place:"Delta del Ebro", cancel_note:"Cancelación gratuita hasta 7 días antes de la llegada", hero_reviews:"49 opiniones", hero_cta:"Ver fechas y reservar", hero_from:"Desde", hero_night:"/noche", host_lbl:"Sobre la anfitriona", host_hi:"Hola, soy Eli.", host_txt:"Me encanta compartir este rincón del Delta con quienes nos visitan. Hablo castellano, catalán e inglés, y siempre os recomendaré mis sitios favoritos: playas, rutas en bici, arrozales y buenos restaurantes.", host_meta:"Respondo en menos de una hora · Vivo al lado", guests_max:"2 viajeros (+ 1 con suplemento)", bedroom:"dormitorio", bathroom:"baño",
+    superhost:"Superanfitrión", coupon_ok:"¿Ya has estado en la casita? Si tienes un código de descuento, podrás añadirlo en la pantalla de pago.", coupon_no:"Los códigos de descuento no son válidos en julio, agosto ni Semana Santa.", cal_prev:"Anterior", cal_next:"Siguiente", footer_place:"Delta del Ebro", cancel_note:"Cancelación gratuita hasta 7 días antes de la llegada", hero_reviews:"49 opiniones", hero_cta:"Ver fechas y reservar", hero_from:"Desde", hero_night:"/noche", host_lbl:"Sobre la anfitriona", host_hi:"Hola, soy Eli.", host_txt:"Me encanta compartir este rincón del Delta con quienes nos visitan. Hablo castellano, catalán e inglés, y siempre os recomendaré mis sitios favoritos: playas, rutas en bici, arrozales y buenos restaurantes.", host_meta:"Respondo en menos de una hora · Vivo al lado", guests_max:"2 viajeros (+ 1 con suplemento)", bedroom:"dormitorio", bathroom:"baño",
     qf_beds:"Cama + sofá cama", qf_bath:"Baño", qf_guests:"Personas", qf_river:"Río", qf_nearby:"Cerca",
     lbl_accommodation:"El alojamiento", desc_title:"Alojamiento rural en el Delta del Ebro",
     desc_p1:"Casita rústica de pueblo, a pocos metros del río Ebro. Un lugar tranquilo para descansar, con entrada independiente y patio con barbacoa.",
@@ -1331,7 +1332,7 @@ const T = {
     act6_title:"Puesta de sol en el Delta", act6_desc:"Uno de los espectáculos más mágicos del Delta. Los mejores puntos: el paseo fluvial de Deltebre (a pocos metros), el mirador de Riet Vell y la Punta de la Banya."
   },
   ca: {
-    superhost:"Superanfitriona", cal_prev:"Anterior", cal_next:"Següent", footer_place:"Delta de l'Ebre", cancel_note:"Cancel·lació gratuïta fins a 7 dies abans de l'arribada", hero_reviews:"49 opinions", hero_cta:"Veure dates i reservar", hero_from:"Des de", hero_night:"/nit", host_lbl:"Sobre l'amfitriona", host_hi:"Hola, soc l'Eli.", host_txt:"M'encanta compartir aquest racó del Delta amb qui ens visita. Parlo castellà, català i anglès, i sempre us recomanaré els meus llocs preferits: platges, rutes en bici, arrossars i bons restaurants.", host_meta:"Responc en menys d'una hora · Visc al costat", guests_max:"2 viatgers (+ 1 amb suplement)", bedroom:"dormitori", bathroom:"bany",
+    superhost:"Superanfitriona", coupon_ok:"Ja has estat a la caseta? Si tens un codi de descompte, el podràs afegir a la pantalla de pagament.", coupon_no:"Els codis de descompte no són vàlids al juliol, a l'agost ni a Setmana Santa.", cal_prev:"Anterior", cal_next:"Següent", footer_place:"Delta de l'Ebre", cancel_note:"Cancel·lació gratuïta fins a 7 dies abans de l'arribada", hero_reviews:"49 opinions", hero_cta:"Veure dates i reservar", hero_from:"Des de", hero_night:"/nit", host_lbl:"Sobre l'amfitriona", host_hi:"Hola, soc l'Eli.", host_txt:"M'encanta compartir aquest racó del Delta amb qui ens visita. Parlo castellà, català i anglès, i sempre us recomanaré els meus llocs preferits: platges, rutes en bici, arrossars i bons restaurants.", host_meta:"Responc en menys d'una hora · Visc al costat", guests_max:"2 viatgers (+ 1 amb suplement)", bedroom:"dormitori", bathroom:"bany",
     qf_beds:"Llit + sofà llit", qf_bath:"Bany", qf_guests:"Persones", qf_river:"Riu", qf_nearby:"A prop",
     lbl_accommodation:"L'allotjament", desc_title:"Allotjament rural al Delta de l'Ebre",
     desc_p1:"Caseta rústica de poble, a pocs metres del riu Ebre. Un lloc tranquil per descansar, amb entrada independent i pati amb barbacoa.",
@@ -1389,7 +1390,7 @@ const T = {
     footer_contact:"Contacte", footer_whatsapp:"Escriu-nos per WhatsApp", footer_license:"Llicència turística"
   },
   en: {
-    superhost:"Superhost", cal_prev:"Previous", cal_next:"Next", footer_place:"Ebro Delta", cancel_note:"Free cancellation up to 7 days before arrival", hero_reviews:"49 reviews", hero_cta:"See dates and book", hero_from:"From", hero_night:"/night", host_lbl:"About your host", host_hi:"Hi, I'm Eli.", host_txt:"I love sharing this corner of the Delta with our guests. I speak Spanish, Catalan and English, and I'm always happy to recommend my favourite places: beaches, bike routes, rice fields and great restaurants.", host_meta:"I reply within an hour · I live next door", guests_max:"2 guests (+ 1 with supplement)", bedroom:"bedroom", bathroom:"bathroom",
+    superhost:"Superhost", coupon_ok:"Stayed with us before? If you have a discount code, you can add it on the payment screen.", coupon_no:"Discount codes are not valid in July, August or Easter week.", cal_prev:"Previous", cal_next:"Next", footer_place:"Ebro Delta", cancel_note:"Free cancellation up to 7 days before arrival", hero_reviews:"49 reviews", hero_cta:"See dates and book", hero_from:"From", hero_night:"/night", host_lbl:"About your host", host_hi:"Hi, I'm Eli.", host_txt:"I love sharing this corner of the Delta with our guests. I speak Spanish, Catalan and English, and I'm always happy to recommend my favourite places: beaches, bike routes, rice fields and great restaurants.", host_meta:"I reply within an hour · I live next door", guests_max:"2 guests (+ 1 with supplement)", bedroom:"bedroom", bathroom:"bathroom",
     qf_beds:"Bed + sofa bed", qf_bath:"Bath", qf_guests:"Guests", qf_river:"River", qf_nearby:"Nearby",
     lbl_accommodation:"The accommodation", desc_title:"Rural accommodation in the Ebro Delta",
     desc_p1:"A small rustic village house, just metres from the Ebro river. A quiet place to rest, with its own entrance and a patio with barbecue.",
@@ -1397,7 +1398,7 @@ const T = {
     am_kitchen:"Full kitchen", am_ac:"Air conditioning", amg_bath:"Bathroom", amg_bedroom:"Bedroom & laundry", amg_kitchen:"Kitchen", amg_living:"Living room & entertainment", amg_outdoor:"Outdoor", amg_access:"Access & services",
     am_shower:"Shower", am_toiletries:"Shower gel, shampoo & soap", am_hairdryer:"Hair dryer", am_hotwater:"Hot water",
     am_linen:"Bed linen", am_towels:"Towels included", am_blankets:"Extra blankets", am_wardrobe:"Wardrobe & hangers",
-    am_kitchen:"Fully equipped kitchen", am_coffee:"Coffee", am_dishes:"Dishes & cutlery", am_fridge:"Refrigerator", am_microwave:"Microwave, toaster & sandwich maker",
+    am_kitchen:"Fully equipped kitchen", am_coffee:"Drip coffee maker", am_dishes:"Dishes & cutlery", am_fridge:"Refrigerator", am_microwave:"Microwave, toaster & sandwich maker",
     am_tv:"Smart TV", am_wifi:"WiFi", am_sofa:"Sofa bed", am_books:"Books & board games",
     am_terrace:"Outdoor table and chairs", am_bbq:"BBQ in patio", am_shade:"Shaded area", am_river:"River nearby",
     am_entry:"Self check-in (key box)", am_parking:"Free street parking", am_ac:"Air conditioning", am_pets_am:"Pets allowed (extra fee)", am_pets:"Pets allowed (extra fee)",
@@ -1447,7 +1448,7 @@ const T = {
     act6_title:"Delta sunset", act6_desc:"One of the Delta's most magical experiences. Best spots: the Deltebre riverside promenade (steps away), Riet Vell viewpoint and Punta de la Banya."
   },
   fr: {
-    superhost:"Superhôte", cal_prev:"Précédent", cal_next:"Suivant", footer_place:"Delta de l'Èbre", cancel_note:"Annulation gratuite jusqu'à 7 jours avant l'arrivée", hero_reviews:"49 avis", hero_cta:"Voir les dates et réserver", hero_from:"À partir de", hero_night:"/nuit", host_lbl:"Votre hôte", host_hi:"Bonjour, je suis Eli.", host_txt:"J'adore partager ce coin du Delta avec nos visiteurs. Je parle espagnol, catalan et anglais, et je vous recommanderai toujours mes endroits préférés : plages, balades à vélo, rizières et bons restaurants.", host_meta:"Je réponds en moins d'une heure · J'habite à côté", guests_max:"2 voyageurs (+ 1 avec supplément)", bedroom:"chambre", bathroom:"salle de bain",
+    superhost:"Superhôte", coupon_ok:"Vous êtes déjà venus ? Si vous avez un code de réduction, vous pourrez l'ajouter sur la page de paiement.", coupon_no:"Les codes de réduction ne sont pas valables en juillet, en août ni pendant la Semaine sainte.", cal_prev:"Précédent", cal_next:"Suivant", footer_place:"Delta de l'Èbre", cancel_note:"Annulation gratuite jusqu'à 7 jours avant l'arrivée", hero_reviews:"49 avis", hero_cta:"Voir les dates et réserver", hero_from:"À partir de", hero_night:"/nuit", host_lbl:"Votre hôte", host_hi:"Bonjour, je suis Eli.", host_txt:"J'adore partager ce coin du Delta avec nos visiteurs. Je parle espagnol, catalan et anglais, et je vous recommanderai toujours mes endroits préférés : plages, balades à vélo, rizières et bons restaurants.", host_meta:"Je réponds en moins d'une heure · J'habite à côté", guests_max:"2 voyageurs (+ 1 avec supplément)", bedroom:"chambre", bathroom:"salle de bain",
     qf_beds:"Lit + canapé-lit", qf_bath:"SdB", qf_guests:"Personnes", qf_river:"Rivière", qf_nearby:"À proximité",
     lbl_accommodation:"Le logement", desc_title:"Hébergement rural dans le Delta de l'Èbre",
     desc_p1:"Petite maison rustique de village, à quelques mètres de l'Èbre. Un endroit calme pour se reposer, avec entrée indépendante et cour avec barbecue.",
@@ -1455,7 +1456,7 @@ const T = {
     am_kitchen:"Cuisine équipée", am_ac:"Climatisation", amg_bath:"Salle de bain", amg_bedroom:"Chambre et buanderie", amg_kitchen:"Cuisine", amg_living:"Salon et divertissement", amg_outdoor:"Extérieur", amg_access:"Accès et services",
     am_shower:"Douche", am_toiletries:"Gel douche, shampooing et savon", am_hairdryer:"Sèche-cheveux", am_hotwater:"Eau chaude",
     am_linen:"Linge de lit", am_towels:"Serviettes incluses", am_blankets:"Couvertures supplémentaires", am_wardrobe:"Armoire et porte-manteaux",
-    am_kitchen:"Cuisine entièrement équipée", am_coffee:"Cafetière filtre", am_dishes:"Vaisselle et couverts", am_fridge:"Réfrigérateur", am_microwave:"Micro-ondes, grille-pain et croque-monsieur",
+    am_kitchen:"Cuisine entièrement équipée", am_coffee:"Cafetière filtre", am_dishes:"Vaisselle et couverts", am_fridge:"Réfrigérateur", am_microwave:"Micro-ondes, grille-pain et appareil à croque-monsieur",
     am_tv:"Smart TV", am_wifi:"WiFi", am_sofa:"Canapé-lit", am_books:"Livres et jeux de société",
     am_terrace:"Table et chaises en terrasse", am_bbq:"Barbecue en terrasse", am_shade:"Zone ombragée", am_river:"Rivière proche",
     am_entry:"Entrée autonome (boîte à clés)", am_parking:"Parking gratuit dans la rue", am_ac:"Climatisation", am_pets_am:"Animaux acceptés (supplément)", am_pets:"Animaux acceptés (supplément)",
@@ -1505,7 +1506,7 @@ const T = {
     act6_title:"Coucher de soleil sur le Delta", act6_desc:"L'un des moments les plus magiques du Delta. Les meilleurs endroits : la promenade fluviale de Deltebre (à deux pas), le mirador de Riet Vell et la Punta de la Banya."
   },
   de: {
-    superhost:"Superhost", cal_prev:"Zurück", cal_next:"Weiter", footer_place:"Ebrodelta", cancel_note:"Kostenlose Stornierung bis 7 Tage vor Anreise", hero_reviews:"49 Bewertungen", hero_cta:"Daten ansehen und buchen", hero_from:"Ab", hero_night:"/Nacht", host_lbl:"Über Ihre Gastgeberin", host_hi:"Hallo, ich bin Eli.", host_txt:"Ich teile diesen Winkel des Deltas gern mit unseren Gästen. Ich spreche Spanisch, Katalanisch und Englisch und empfehle Ihnen gern meine Lieblingsorte: Strände, Radwege, Reisfelder und gute Restaurants.", host_meta:"Ich antworte in unter einer Stunde · Ich wohne nebenan", guests_max:"2 Gäste (+ 1 mit Aufpreis)", bedroom:"Schlafzimmer", bathroom:"Bad",
+    superhost:"Superhost", coupon_ok:"Waren Sie schon einmal bei uns? Wenn Sie einen Rabattcode haben, können Sie ihn auf der Zahlungsseite eingeben.", coupon_no:"Rabattcodes gelten nicht im Juli, im August und in der Karwoche.", cal_prev:"Zurück", cal_next:"Weiter", footer_place:"Ebrodelta", cancel_note:"Kostenlose Stornierung bis 7 Tage vor Anreise", hero_reviews:"49 Bewertungen", hero_cta:"Daten ansehen und buchen", hero_from:"Ab", hero_night:"/Nacht", host_lbl:"Über Ihre Gastgeberin", host_hi:"Hallo, ich bin Eli.", host_txt:"Ich teile diesen Winkel des Deltas gern mit unseren Gästen. Ich spreche Spanisch, Katalanisch und Englisch und empfehle Ihnen gern meine Lieblingsorte: Strände, Radwege, Reisfelder und gute Restaurants.", host_meta:"Ich antworte in unter einer Stunde · Ich wohne nebenan", guests_max:"2 Gäste (+ 1 mit Aufpreis)", bedroom:"Schlafzimmer", bathroom:"Bad",
     qf_beds:"Bett + Schlafsofa", qf_bath:"Bad", qf_guests:"Personen", qf_river:"Fluss", qf_nearby:"In der Nähe",
     lbl_accommodation:"Die Unterkunft", desc_title:"Ländliche Unterkunft im Ebro-Delta",
     desc_p1:"Kleines rustikales Dorfhaus, nur wenige Meter vom Ebro entfernt. Ein ruhiger Ort zum Erholen, mit eigenem Eingang und Innenhof mit Grill.",
@@ -1513,7 +1514,7 @@ const T = {
     am_kitchen:"Voll ausgestattete Küche", am_ac:"Klimaanlage", amg_bath:"Badezimmer", amg_bedroom:"Schlafzimmer und Wäscherei", amg_kitchen:"Küche", amg_living:"Wohnzimmer und Unterhaltung", amg_outdoor:"Außenbereich", amg_access:"Zugang und Services",
     am_shower:"Dusche", am_toiletries:"Duschgel, Shampoo und Seife", am_hairdryer:"Haartrockner", am_hotwater:"Warmwasser",
     am_linen:"Bettwäsche", am_towels:"Handtücher inklusive", am_blankets:"Zusätzliche Decken", am_wardrobe:"Kleiderschrank und Kleiderhaken",
-    am_coffee:"Kaffee", am_dishes:"Geschirr und Besteck", am_fridge:"Kühlschrank", am_microwave:"Mikrowelle, Toaster und Sandwichmaker",
+    am_coffee:"Filterkaffeemaschine", am_dishes:"Geschirr und Besteck", am_fridge:"Kühlschrank", am_microwave:"Mikrowelle, Toaster und Sandwichmaker",
     am_tv:"Smart TV", am_wifi:"WiFi", am_sofa:"Schlafsofa", am_books:"Bücher und Brettspiele",
     am_terrace:"Tisch und Stühle im Außenbereich", am_bbq:"Grill auf der Terrasse", am_shade:"Schattenbereich", am_river:"Fluss in der Nähe",
     am_entry:"Selbst-Check-in (Schlüsselbox)", am_parking:"Kostenloser Parkplatz auf der Straße", am_ac:"Klimaanlage", am_pets_am:"Haustiere erlaubt (Aufpreis)", am_pets:"Haustiere erlaubt (Aufpreis)",
@@ -1563,7 +1564,7 @@ const T = {
     act6_title:"Sonnenuntergang im Delta", act6_desc:"Eines der magischsten Erlebnisse im Delta. Die besten Aussichtspunkte: die Flusspromenade Deltebre (gleich nebenan), der Aussichtspunkt Riet Vell und Punta de la Banya."
   },
   it: {
-    superhost:"Superhost", cal_prev:"Precedente", cal_next:"Successivo", footer_place:"Delta dell'Ebro", cancel_note:"Cancellazione gratuita fino a 7 giorni prima dell'arrivo", hero_reviews:"49 recensioni", hero_cta:"Vedi date e prenota", hero_from:"Da", hero_night:"/notte", host_lbl:"La tua host", host_hi:"Ciao, sono Eli.", host_txt:"Adoro condividere questo angolo del Delta con chi ci visita. Parlo spagnolo, catalano e inglese, e vi consiglierò sempre i miei posti preferiti: spiagge, percorsi in bici, risaie e buoni ristoranti.", host_meta:"Rispondo in meno di un'ora · Abito accanto", guests_max:"2 ospiti (+ 1 con supplemento)", bedroom:"camera", bathroom:"bagno",
+    superhost:"Superhost", coupon_ok:"Siete già stati da noi? Se avete un codice sconto, potrete inserirlo nella pagina di pagamento.", coupon_no:"I codici sconto non sono validi a luglio, ad agosto e durante la Settimana Santa.", cal_prev:"Precedente", cal_next:"Successivo", footer_place:"Delta dell'Ebro", cancel_note:"Cancellazione gratuita fino a 7 giorni prima dell'arrivo", hero_reviews:"49 recensioni", hero_cta:"Vedi date e prenota", hero_from:"Da", hero_night:"/notte", host_lbl:"La tua host", host_hi:"Ciao, sono Eli.", host_txt:"Adoro condividere questo angolo del Delta con chi ci visita. Parlo spagnolo, catalano e inglese, e vi consiglierò sempre i miei posti preferiti: spiagge, percorsi in bici, risaie e buoni ristoranti.", host_meta:"Rispondo in meno di un'ora · Abito accanto", guests_max:"2 ospiti (+ 1 con supplemento)", bedroom:"camera", bathroom:"bagno",
     qf_beds:"Letto + divano letto", qf_bath:"Bagno", qf_guests:"Persone", qf_river:"Fiume", qf_nearby:"Vicino",
     lbl_accommodation:"L'alloggio", desc_title:"Alloggio rurale nel Delta dell'Ebro",
     desc_p1:"Casetta rustica di paese, a pochi metri dal fiume Ebro. Un posto tranquillo per riposare, con ingresso indipendente e cortile con barbecue.",
@@ -1571,7 +1572,7 @@ const T = {
     am_kitchen:"Cucina completamente attrezzata", am_ac:"Aria condizionata", amg_bath:"Bagno", amg_bedroom:"Camera da letto e lavanderia", amg_kitchen:"Cucina", amg_living:"Soggiorno e intrattenimento", amg_outdoor:"Esterno", amg_access:"Accesso e servizi",
     am_shower:"Doccia", am_toiletries:"Gel doccia, shampoo e sapone", am_hairdryer:"Asciugacapelli", am_hotwater:"Acqua calda",
     am_linen:"Biancheria da letto", am_towels:"Asciugamani inclusi", am_blankets:"Coperte extra", am_wardrobe:"Armadio e appendiabiti",
-    am_coffee:"Caffè", am_dishes:"Stoviglie e posate", am_fridge:"Frigorifero", am_microwave:"Microonde, tostapane e tostiera",
+    am_coffee:"Caffettiera a filtro", am_dishes:"Stoviglie e posate", am_fridge:"Frigorifero", am_microwave:"Microonde, tostapane e tostiera",
     am_tv:"Smart TV", am_wifi:"WiFi", am_sofa:"Divano letto", am_books:"Libri e giochi da tavolo",
     am_terrace:"Tavolo e sedie all'esterno", am_bbq:"Barbecue in patio", am_shade:"Zona ombreggiata", am_river:"Fiume vicino",
     am_entry:"Check-in autonomo (cassetta delle chiavi)", am_parking:"Parcheggio gratuito in strada", am_ac:"Aria condizionata", am_pets_am:"Animali ammessi (supplemento)", am_pets:"Animali ammessi (supplemento)",
@@ -2118,6 +2119,18 @@ function updatePrice() {
     psWarn.classList.remove('visible');
     document.getElementById('btnBook').disabled = false;
   }
+  try {
+    var _cp = document.getElementById('psCoupon');
+    if (_cp) {
+      var _ss = [['2027-03-19','2027-03-29'],['2028-04-07','2028-04-17'],['2029-03-23','2029-04-02']];
+      var _ok = true, _d = new Date(ci + 'T12:00:00Z'), _e = new Date(co + 'T12:00:00Z');
+      for (; _d < _e; _d.setUTCDate(_d.getUTCDate() + 1)) {
+        var _m = _d.getUTCMonth() + 1, _iso = _d.toISOString().slice(0, 10);
+        if (_m === 7 || _m === 8 || _ss.some(function (r) { return _iso >= r[0] && _iso < r[1]; })) { _ok = false; break; }
+      }
+      _cp.textContent = _ok ? (t.coupon_ok || '') : (t.coupon_no || '');
+    }
+  } catch (e) {}
   summary.classList.add('visible');
 }
 
@@ -2310,8 +2323,8 @@ document.getElementById('bookingForm').addEventListener('submit', async function
         checkOut: co,
         guests: guestsVal2,
         total: totalNum,
-        children: parseInt(document.getElementById('children')?.value || 0),
-        babies: parseInt(document.getElementById('babies')?.value || 0),
+        children: parseInt(document.getElementById('children_u17')?.value || 0),
+        babies: parseInt(document.getElementById('children_u3')?.value || 0),
         arrival: document.getElementById('arrival')?.value || '',
         pets: document.getElementById('pets')?.value || '',
         msg: document.getElementById('msg')?.value || '',
